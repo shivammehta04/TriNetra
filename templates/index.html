@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TriNetra — Face Heart Rate Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>TriNetra</h1>
+      <p class="subtitle">Real-time heart-rate detection using your webcam</p>
+    </header>
+
+    <main class="main">
+      <div class="card">
+        <div id="welcome" class="welcome">
+          <h2>Welcome!</h2>
+          <p>Click the button below to allow camera access and start monitoring your heart rate via face detection.</p>
+          <button id="startBtn" class="btn">Start Camera</button>
+        </div>
+
+        <div id="monitor" class="monitor hidden">
+          <div class="video-wrap">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="overlay" class="overlay"></canvas>
+          </div>
+
+          <div class="info">
+            <div class="reading">
+              <span class="label">Heart Rate</span>
+              <span id="hrValue" class="value">-- bpm</span>
+            </div>
+            <div class="status">
+              <span id="statusText">Initializing...</span>
+            </div>
+          </div>
+
+          <div class="charts">
+            <canvas id="signalChart" style="width:100%;max-width:720px;height:240px;margin-top:12px"></canvas>
+          </div>
+
+          <div id="alertBox" class="alert hidden"></div>
+          <button id="stopBtn" class="btn btn-ghost">Stop</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
